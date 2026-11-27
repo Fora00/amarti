@@ -5,24 +5,17 @@
  * `pages/en/x.astro` import the same view, and everything inside reads the
  * language from the URL through `useLocale(Astro)`, so no prop is threaded.
  *
- * The base path (`/amarti/` on GitHub Pages) is stripped first: the factory's
- * `localeFrom()` would otherwise read "amarti" as the first segment.
+ * The base path (`/amarti/` on GitHub Pages) is stripped by the factory's
+ * `stripLocale()` itself (it reads `import.meta.env.BASE_URL`).
  */
 import { url } from "./path.ts";
 import { i18n } from "../i18n/dictionaries.ts";
 
 export type Lang = "it" | "en";
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-
-/** `/amarti/en/eventi/` → `/en/eventi/`. */
-function withoutBase(pathname: string): string {
-  return base && pathname.startsWith(base) ? pathname.slice(base.length) || "/" : pathname;
-}
-
 /** The page's language and its path shared across languages (`/eventi/`). */
 export function pageLocale(pathname: string): { lang: Lang; path: string } {
-  const { locale, path } = i18n.stripLocale(withoutBase(pathname));
+  const { locale, path } = i18n.stripLocale(pathname);
   return { lang: locale as Lang, path };
 }
 

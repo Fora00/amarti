@@ -65,6 +65,25 @@ test("hreflang: a site configured for one language never emits any", () => {
   assert.deepEqual(i18n.getAlternates("/", undefined), []);
 });
 
+test("i18n: the base path is stripped before the locale is read", () => {
+  const i18n = defineI18n({ config: config(), dictionaries: { it: {}, en: {} }, base: "/amarti/" });
+  assert.equal(i18n.localeFrom("/amarti/en/eventi/"), "en");
+  assert.equal(i18n.localeFrom("/amarti/eventi/"), "it");
+  assert.deepEqual(i18n.stripLocale("/amarti/en/eventi/"), { locale: "en", path: "/eventi/" });
+  assert.deepEqual(i18n.stripLocale("/amarti"), { locale: "it", path: "/" });
+  assert.deepEqual(i18n.stripLocale("/amarti/en"), { locale: "en", path: "/" });
+  // A path already without the base, or one that only starts with the same letters, is left alone.
+  assert.deepEqual(i18n.stripLocale("/en/eventi/"), { locale: "en", path: "/eventi/" });
+  assert.deepEqual(i18n.stripLocale("/amartini/"), { locale: "it", path: "/amartini/" });
+  assert.equal(i18n.localizePath("/amarti/en/eventi/", "it"), "/eventi/");
+});
+
+test("i18n: with no base (the default outside Vite) paths are read as they are", () => {
+  const i18n = defineI18n({ config: config(), dictionaries: { it: {}, en: {} } });
+  assert.equal(i18n.localeFrom("/en/eventi/"), "en");
+  assert.deepEqual(i18n.stripLocale("/amarti/en/"), { locale: "it", path: "/amarti/en/" });
+});
+
 /* -- llms.txt ---------------------------------------------------------------------- */
 
 test("llms.txt: title, summary, notes, and only non-empty sections", () => {

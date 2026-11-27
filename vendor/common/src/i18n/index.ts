@@ -24,6 +24,11 @@ export interface I18nOptions {
   config: SiteConfig;
   /** Keyed by locale. Every locale in `config.locales.supported` should be present. */
   dictionaries: Record<Locale, Dictionary>;
+  /**
+   * Astro's `base` (`/amarti/` on a GitHub project page). Defaults to
+   * `import.meta.env.BASE_URL`, so a site never passes it; tests do.
+   */
+  base?: string;
 }
 
 const missing = new Set<string>();
@@ -31,8 +36,8 @@ const missing = new Set<string>();
 // Vite defines `import.meta.env.DEV`; plain Node does not, and this package is
 // type-checked without Astro's client types. Widen locally rather than pulling
 // `astro/client` into a package that has no DOM.
-const isDev =
-  (import.meta as ImportMeta & { env?: { DEV?: boolean } }).env?.DEV ?? false;
+const env = (import.meta as ImportMeta & { env?: { DEV?: boolean; BASE_URL?: string } }).env;
+const isDev = env?.DEV ?? false;
 
 /** Warn once per distinct message — a missing key in a loop would otherwise flood the build log. */
 function warnOnce(message: string): void {
@@ -65,13 +70,26 @@ function interpolate(template: string, params?: TranslateParams): string {
   );
 }
 
-export function defineI18n({ config, dictionaries }: I18nOptions) {
+export function defineI18n({ config, dictionaries, base = env?.BASE_URL ?? "/" }: I18nOptions) {
   const defaultLocale = config.locales.default;
   const locales = config.locales.supported;
+  /** `/amarti/` → `/amarti`; `/` → "". */
+  const basePrefix = normalizePath(base).replace(/\/$/, "");
 
-  /** Strip a leading locale segment. Returns the locale it found (default if none) and the shared path. */
+  /** `/amarti/en/eventi/` → `/en/eventi/`. A path without the base is left alone. */
+  function withoutBase(pathname: string): string {
+    if (!basePrefix) return pathname;
+    if (pathname === basePrefix) return "/";
+    return pathname.startsWith(`${basePrefix}/`) ? pathname.slice(basePrefix.length) : pathname;
+  }
+
+  /**
+   * Strip the base path, then a leading locale segment. Returns the locale it
+   * found (default if none) and the shared path, always without the base —
+   * what `localizePath()`, `getAlternates()` and the URL helpers expect.
+   */
   function stripLocale(pathname: string): { locale: Locale; path: string } {
-    const normalized = normalizePath(pathname);
+    const normalized = normalizePath(withoutBase(normalizePath(pathname)));
     const [, first = ""] = normalized.split("/");
 
     if (first !== defaultLocale && locales.includes(first)) {
@@ -82,7 +100,7 @@ export function defineI18n({ config, dictionaries }: I18nOptions) {
     return { locale: defaultLocale, path: normalized };
   }
 
-  /** The locale a URL belongs to. Pass `Astro.url.pathname`. */
+  /** The locale a URL belongs to. Pass `Astro.url.pathname` (base path included or not). */
   function localeFrom(pathname: string): Locale {
     return stripLocale(pathname).locale;
   }
