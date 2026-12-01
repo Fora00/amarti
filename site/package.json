@@ -9,7 +9,6 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "budget": "node budget.mjs",
     "favicon": "node favicon.mjs"
   },
   "dependencies": {

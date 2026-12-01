@@ -10,6 +10,7 @@
     "dev": "pnpm --filter amarti dev",
     "dev:app": "pnpm --filter amarti-app dev",
     "build": "pnpm --filter amarti --filter amarti-app build",
+    "budget": "node vendor/scripts/budget.mjs --dist site/dist",
     "check": "pnpm -r --if-present check",
     "test": "pnpm -r --if-present test",
     "vendor:check": "node vendor/scripts/vendor-check.mjs",

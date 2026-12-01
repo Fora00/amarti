@@ -10,11 +10,11 @@
  * avatar, so it reads on a dark tab bar too. Strokes get thicker as the icon
  * gets smaller, or the hairline wordmark disappears at 16 px.
  *
- * The ICO writer is the same few lines as common/src/og/placeholder-icon.ts
- * (not exported there); promote it if a third place needs it.
+ * The ICO container comes from @factory/common/og (`buildIco`).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
+import { buildIco } from "@factory/common/og";
 import { LOGO_VIEWBOX, logoMarkup } from "./src/lib/logo.ts";
 
 const INK = "#1c1714";
@@ -36,25 +36,6 @@ function iconSvg({ size, stroke, ring, opaque }) {
 }
 
 const png = (svg) => sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
-
-function buildIco(images) {
-  const header = Buffer.alloc(6);
-  header.writeUInt16LE(1, 2);
-  header.writeUInt16LE(images.length, 4);
-  let offset = 6 + 16 * images.length;
-  const entries = images.map(({ size, data }) => {
-    const entry = Buffer.alloc(16);
-    entry.writeUInt8(size, 0);
-    entry.writeUInt8(size, 1);
-    entry.writeUInt16LE(1, 4);
-    entry.writeUInt16LE(32, 6);
-    entry.writeUInt32LE(data.length, 8);
-    entry.writeUInt32LE(offset, 12);
-    offset += data.length;
-    return entry;
-  });
-  return Buffer.concat([header, ...entries, ...images.map((i) => i.data)]);
-}
 
 // Stroke in canvas units (64 = icon width). Hairline at large sizes like the
 // real logo, bolder when small so 16 px still shows letters.
