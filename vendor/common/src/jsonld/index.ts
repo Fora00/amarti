@@ -74,6 +74,67 @@ export function websiteLd(config: SiteConfig, locale?: string): JsonLdNode {
   });
 }
 
+export interface PostalAddressInput {
+  streetAddress: string;
+  postalCode?: string;
+  addressLocality: string;
+  /** Province or region code, `TN`. */
+  addressRegion?: string;
+  /** ISO 3166-1 alpha-2, `IT`. */
+  addressCountry: string;
+}
+
+export interface LocalBusinessInput {
+  /** A schema.org subtype when one fits exactly (`HairSalon`); plain `LocalBusiness` otherwise. */
+  type?: string;
+  /** Defaults to the site description. */
+  description?: string;
+  /** One address per place the business receives people. Several are allowed. */
+  address: PostalAddressInput | PostalAddressInput[];
+  /** A maps link for the business (one, even with several addresses). */
+  hasMap?: string;
+  /** Place names: towns, a region, "Online". */
+  areaServed?: string[];
+  /** What it does, as plain labels. */
+  serviceType?: string[];
+  email?: string;
+  telephone?: string;
+  /** Only when the owner has said so: a guessed `€€` is worse than none. */
+  priceRange?: string;
+}
+
+/**
+ * The site's organisation as a `LocalBusiness`: the same `@id` as
+ * `organizationLd`, retyped and given its address(es), so a page still carries
+ * one publisher, not two. Only what is known and shown: every field but the
+ * address is optional and an absent one is dropped.
+ *
+ * Promoted from amarti (one shop) when letizia (one practitioner, several
+ * studios) needed it — rule of two, plan/CONVENTIONS.md.
+ */
+export function localBusinessLd(config: SiteConfig, input: LocalBusinessInput): JsonLdNode {
+  const addresses = (Array.isArray(input.address) ? input.address : [input.address]).map((a) =>
+    pruned({ "@type": "PostalAddress", ...a }),
+  );
+  return pruned({
+    ...organizationLd(config),
+    "@type": input.type ?? "LocalBusiness",
+    description: input.description ?? config.description,
+    address: addresses.length === 1 ? addresses[0] : addresses,
+    hasMap: input.hasMap,
+    areaServed: input.areaServed?.map((name) => ({ "@type": "Place", name })),
+    serviceType: input.serviceType,
+    email: input.email,
+    telephone: input.telephone,
+    priceRange: input.priceRange,
+  });
+}
+
+/** `baseGraph()` with its Organization node replaced by `business` (from `localBusinessLd`). */
+export function withLocalBusiness(nodes: JsonLdNode[], business: JsonLdNode): JsonLdNode[] {
+  return nodes.map((node) => (node["@type"] === "Organization" ? business : node));
+}
+
 export interface BreadcrumbItem {
   name: string;
   /** Root-relative path or absolute URL. Omit on the current page's own crumb. */

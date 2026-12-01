@@ -84,6 +84,18 @@ test("i18n: with no base (the default outside Vite) paths are read as they are",
   assert.deepEqual(i18n.stripLocale("/amarti/en/"), { locale: "it", path: "/amarti/en/" });
 });
 
+test("hreflang: under a base path every URL carries it, like the canonical", () => {
+  const i18n = defineI18n({ config: config(), dictionaries: { it: {}, en: {} }, base: "/letizia-website/" });
+  assert.deepEqual(i18n.getAlternates("/letizia-website/en/contatti/"), [
+    { locale: "it", href: "https://test.example/letizia-website/contatti/" },
+    { locale: "en", href: "https://test.example/letizia-website/en/contatti/" },
+    { locale: "x-default", href: "https://test.example/letizia-website/contatti/" },
+  ]);
+  assert.equal(i18n.localizedUrl("/", "en"), "https://test.example/letizia-website/en/");
+  // localizePath stays base-free: a site adds the base itself with url().
+  assert.equal(i18n.localizePath("/contatti/", "en"), "/en/contatti/");
+});
+
 /* -- llms.txt ---------------------------------------------------------------------- */
 
 test("llms.txt: title, summary, notes, and only non-empty sections", () => {
@@ -96,4 +108,35 @@ test("llms.txt: title, summary, notes, and only non-empty sections", () => {
   });
   assert.match(text, /^# Test\n\n> Una descrizione di prova\.\n\nSu appuntamento\.\n\n## Pagine\n\n- \[Prenota\]\(https:\/\/test\.example\/prenota\/\): Chiedi un appuntamento\n$/);
   assert.equal(text.includes("Vuota"), false);
+});
+
+/* -- LocalBusiness ------------------------------------------------------------------ */
+
+import { baseGraph, ids, localBusinessLd, withLocalBusiness } from "../src/jsonld/index.ts";
+
+const trento = { streetAddress: "Via Brescia 15", postalCode: "38122", addressLocality: "Trento", addressRegion: "TN", addressCountry: "IT" };
+
+test("localBusiness: keeps the organisation's @id, so the graph has one publisher", () => {
+  const c = config();
+  const node = localBusinessLd(c, { address: trento });
+  assert.equal(node["@id"], ids.organization(c));
+  assert.equal(node["@type"], "LocalBusiness");
+  const nodes = withLocalBusiness(baseGraph(c), node);
+  assert.equal(nodes.filter((n) => n["@id"] === ids.organization(c)).length, 1);
+  assert.equal(nodes.some((n) => n["@type"] === "Organization"), false);
+  assert.equal(nodes.find((n) => n["@type"] === "WebSite").publisher["@id"], ids.organization(c));
+});
+
+test("localBusiness: one address is an object, several are a list; unknown fields are absent", () => {
+  const c = config();
+  const one = localBusinessLd(c, { address: trento });
+  assert.equal(one.address["@type"], "PostalAddress");
+  assert.equal(one.address.addressLocality, "Trento");
+  for (const key of ["hasMap", "areaServed", "serviceType", "email", "telephone", "priceRange"]) assert.equal(key in one, false, key);
+  assert.equal(one.description, c.description);
+
+  const two = localBusinessLd(c, { address: [trento, { ...trento, addressLocality: "Rovereto", postalCode: undefined }], areaServed: ["Trento", "Online"] });
+  assert.equal(two.address.length, 2);
+  assert.equal("postalCode" in two.address[1], false, "an undefined field is dropped, not emitted as null");
+  assert.deepEqual(two.areaServed, [{ "@type": "Place", name: "Trento" }, { "@type": "Place", name: "Online" }]);
 });

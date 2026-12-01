@@ -115,9 +115,13 @@ export function defineI18n({ config, dictionaries, base = env?.BASE_URL ?? "/" }
     return normalizePath(`/${locale}${shared}`);
   }
 
-  /** Absolute URL of a shared path in a given locale. */
+  /**
+   * Absolute URL of a shared path in a given locale, base path included: on a
+   * GitHub project page (`base: /letizia-website/`) hreflang must point where
+   * the page really is, like the canonical does (DECISIONS 2026-12-01).
+   */
   function localizedUrl(path: string, locale: Locale = defaultLocale): string {
-    return absoluteUrl(config, localizePath(path, locale));
+    return absoluteUrl(config, `${basePrefix}${localizePath(path, locale)}`);
   }
 
   /**

@@ -1,7 +1,8 @@
 ---
 import "../styles/global.css";
 import Logo from "../../../site/src/components/Logo.astro";
-import ThemeToggle from "../components/ThemeToggle.astro";
+import ThemeToggle from "@factory/common/theme/ThemeToggle.astro";
+import ThemeScript from "@factory/common/theme/ThemeScript.astro";
 
 /**
  * The dashboard frame. Since 2026-11-27 it has the SAME top bar as the public
@@ -35,7 +36,7 @@ const linkClass = "text-sm font-semibold text-ink-muted no-underline hover:text-
   <head>
     <meta charset="utf-8" />
     <!-- Light unless dark was chosen with the toggle (site or app, same storage key). Before paint. -->
-    <script is:inline>try{if(localStorage.getItem("amarti-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
+    <ThemeScript default="light" storageKey="amarti-theme" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Private app: behind a login, never to be indexed. -->
     <meta name="robots" content="noindex, nofollow" />
@@ -51,7 +52,7 @@ const linkClass = "text-sm font-semibold text-ink-muted no-underline hover:text-
             <Logo class="h-7 w-auto" />
             <span class="text-sm font-semibold text-ink-muted">Dashboard</span>
           </a>
-          <ThemeToggle />
+          <ThemeToggle label="Tema scuro" storageKey="amarti-theme" class="size-8 rounded-full border border-line bg-transparent text-ink-muted hover:text-accent hover:border-accent" />
         </div>
         <ul class="flex list-none flex-wrap items-center gap-x-4 gap-y-2 p-0 m-0">
           {!plain && nav.map((n) => (

@@ -19,9 +19,9 @@
     "tailwindcss": ">=4"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.3",
-    "astro": "^7.2.9",
-    "tailwindcss": "^4.3.3"
+    "@tailwindcss/cli": "^4.3.5",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.3.5"
   },
   "scripts": {
     "check": "tsc --noEmit -p tsconfig.json"

@@ -14,3 +14,5 @@ allowBuilds:
   sharp: true
   # Astro watches through Vite; the native binary is never loaded.
   '@parcel/watcher': false
+  # pa11y-ci's browser: never downloaded, the a11y gate uses the installed Chrome (PUPPETEER_EXECUTABLE_PATH).
+  puppeteer: false

@@ -52,6 +52,8 @@ export {
   organizationLd,
   websiteLd,
   breadcrumbsLd,
+  localBusinessLd,
+  withLocalBusiness,
   faqPageLd,
   articleLd,
   gameLd,
@@ -65,6 +67,8 @@ export {
 export type {
   JsonLdNode,
   BreadcrumbItem,
+  PostalAddressInput,
+  LocalBusinessInput,
   FaqEntry,
   ArticleInput,
   GameInput,

@@ -14,10 +14,11 @@
     "test": "pnpm -r --if-present test",
     "vendor:check": "node vendor/scripts/vendor-check.mjs",
     "backend:local": "node backend/scripts/local.mjs",
-    "backend:login-link": "node backend/scripts/login-link.mjs"
+    "backend:login-link": "node backend/scripts/login-link.mjs",
+    "a11y": "node vendor/scripts/a11y.mjs --package amarti --dist site/dist"
   },
   "devDependencies": {
-    "astro": "^7.2.10",
+    "astro": "^7.4.13",
     "typescript": "^7.0.2"
   }
 }

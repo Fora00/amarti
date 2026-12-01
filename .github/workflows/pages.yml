@@ -58,6 +58,13 @@ jobs:
           # Public key: the build reads the visible rows of `listino` (shop prices) with it.
           PUBLIC_SUPABASE_ANON_KEY: ${{ vars.PUBLIC_SUPABASE_ANON_KEY }}
 
+      # WCAG 2 AA over every page of the site, light AND dark (vendor/scripts/a11y.mjs,
+      # from the factory). Uses the runner's preinstalled Chrome.
+      - name: Accessibility gate (pa11y, light + dark)
+        run: pnpm a11y --base "${{ steps.pages.outputs.base_path }}/"
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+
       # The private app (behind the magic-link login, noindex). Its Supabase URL and
       # anon key are public by nature, so they are repository VARIABLES, not secrets:
       # Settings → Secrets and variables → Actions → Variables →

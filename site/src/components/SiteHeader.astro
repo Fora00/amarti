@@ -3,8 +3,8 @@ import { useLocale, localUrl } from "../lib/locale.ts";
 import Container from "@factory/design-system/components/Container.astro";
 
 import Logo from "./Logo.astro";
-import ThemeToggle from "./ThemeToggle.astro";
-import Flag from "./Flag.astro";
+import ThemeToggle from "@factory/common/theme/ThemeToggle.astro";
+import LanguageLink from "@factory/design-system/components/LanguageLink.astro";
 import { site, instagramDm } from "../site.config.ts";
 
 const { t, href, lang, path } = useLocale(Astro);
@@ -28,7 +28,7 @@ const linkClass = "text-sm font-semibold text-ink-muted no-underline hover:text-
           <Logo class="h-7 w-auto" />
           <span class="sr-only">{site.name} — {t("nav.home")}</span>
         </a>
-        <ThemeToggle />
+        <ThemeToggle label={t("nav.darkTheme")} storageKey="amarti-theme" class="size-8 rounded-full border border-line bg-transparent text-ink-muted hover:text-accent hover:border-accent" />
       </div>
 
       <ul class="flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0">
@@ -46,11 +46,7 @@ const linkClass = "text-sm font-semibold text-ink-muted no-underline hover:text-
           <a href={instagramDm} class={linkClass} target="_blank" rel="noopener noreferrer">{t("nav.write")} ↗</a>
         </li>
         <li>
-          <a href={localUrl(path, other)} hreflang={other} lang={other} class:list={[linkClass, "inline-flex items-center gap-1.5"]}>
-            <Flag lang={other} class="h-3.5 w-auto" />
-            <span aria-hidden="true">{other.toUpperCase()}</span>
-            <span class="sr-only">{t("nav.otherLanguage")}</span>
-          </a>
+          <LanguageLink href={localUrl(path, other)} lang={other} label={t("nav.otherLanguage")} class={linkClass} />
         </li>
       </ul>
     </nav>
