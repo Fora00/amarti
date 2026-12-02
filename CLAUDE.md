@@ -21,7 +21,7 @@ is inside this folder.
 ## Commands
 
 `pnpm install` · `pnpm dev` / `pnpm dev:app` · `pnpm check` · `pnpm test` · `pnpm build` ·
-`pnpm --filter amarti-backend check:functions` (Deno) · `pnpm vendor:check`. pnpm only, never npm/yarn.
+`pnpm --filter amarti-backend check:functions` (Deno) · `pnpm sb …` (Supabase CLI as the project's own account — never plain `supabase`) · `pnpm golive` (conditions for going live) · `pnpm vendor:check`. pnpm only, never npm/yarn.
 
 ## Shared code
 
