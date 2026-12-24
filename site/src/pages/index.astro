@@ -36,13 +36,13 @@ const nextHost = next?.data.host ? await getEntry(next.data.host) : undefined;
 const more = upcoming.slice(1, 5);
 ---
 
-<BaseLayout title={`aMarticeramics Lab — ${t("home.eyebrow")}`} description={lang === "en" ? t("home.description") : site.description} bareTitle>
+<BaseLayout title={`aMarticeramics Lab — ${t("home.metaTitle")}`} description={lang === "en" ? t("home.description") : site.description} bareTitle>
   <main id="main">
     <section class="bg-hero text-hero-ink">
       <Container>
         <div class="grid items-center gap-10 py-12 md:grid-cols-[1.3fr_1fr] md:py-20">
           <Stack gap="md" align="start">
-            <Heading level={1} class="text-hero-ink! font-hand text-6xl/none sm:text-7xl/none">aMarticeramics Lab</Heading>
+            <Heading level={1} class="text-hero-ink! font-hand text-[min(3.75rem,16.5vw)]/none sm:text-7xl/none">aMarticeramics Lab</Heading>
             <p class="max-w-reading text-xl text-pretty">{t("home.lead")}</p>
             <p class="text-sm">{t("home.where")}</p>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-3">

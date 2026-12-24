@@ -208,3 +208,7 @@
 .pagehead h1 { color: var(--heading); }
 
 /* The components (shell, tab bar, cards, forms, buttons, confirm sheet) are in design-system/src/app.css. */
+
+/* The status line sits at the top of the page: on a phone, the answer to a tap
+   further down would be off the screen. Keep it in view while it says something. */
+#status:not(:empty) { position: sticky; top: .5rem; z-index: 20; box-shadow: var(--shadow-lift-lg); }

@@ -49,7 +49,8 @@ export async function handlePost(req: Request, target: FormTarget): Promise<Resp
   });
   const { table, row } = target.insert(verdict.values);
   const { error } = await db.from(table).insert(row);
-  if (error) {
+  // 23505 = already there (double tap, or sent again after Back): the person IS signed up.
+  if (error && error.code !== "23505") {
     console.error(`${table} insert failed`, error.message);
     return fail(get);
   }

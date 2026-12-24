@@ -66,7 +66,8 @@ if (data.host && !host) throw new Error(`${event.id}: host "${data.host.id}" is 
 const other = data.serie ? await getEntry(data.serie.with) : undefined;
 // Links to the filter pages, which exist only for tags with upcoming courses: an upcoming event's tags always have one.
 const tags = tagsOf(event, await loadCourseTags());
-const tagLinks = isUpcoming(data);
+const over = !isUpcoming(data);
+const tagLinks = !over;
 if (data.serie && !other) throw new Error(`${event.id}: serie.with points at a missing event`);
 
 const jsonLd = [
@@ -126,7 +127,7 @@ const jsonLd = [
                   {tags.map((tag) => (
                     <li>
                       {tagLinks ? (
-                        <a href={href(`/eventi/tag/${tagSlug(tag)}/`)} class="inline-flex rounded-pill border border-line-strong px-3 py-1 text-sm font-semibold text-ink no-underline hover:border-accent">
+                        <a href={href(`/eventi/tag/${tagSlug(tag)}/`)} class="inline-flex min-h-11 items-center rounded-pill border border-line-strong px-4 py-1 text-sm font-semibold text-ink no-underline hover:border-accent">
                           {tagLabel(tag, lang)}
                         </a>
                       ) : (
@@ -232,12 +233,20 @@ const jsonLd = [
               )
             }
           </Stack>
-          <p class="-mt-3 text-sm">
-            <a href={url(`/eventi/${event.id}.ics`)} class="font-semibold text-accent underline underline-offset-4">{t("events.addToCalendar")}</a>
-          </p>
+          {
+            over ? (
+              <p class="rounded-card border border-line bg-surface-muted px-4 py-3">
+                {t("events.past")} <a href={href("/eventi/")}>{t("events.pastCta")}</a>
+              </p>
+            ) : (
+              <p class="-mt-3 text-sm">
+                <a href={url(`/eventi/${event.id}.ics`)} class="font-semibold text-accent underline underline-offset-4">{t("events.addToCalendar")}</a>
+              </p>
+            )
+          }
 
           {bookable && !data.free && !signupOpen && <p class="text-sm text-ink-muted">{t("events.payDemo")}</p>}
-          {laterDay && <p class="text-ink-muted">{t("events.serieBookFirst")}</p>}
+          {laterDay && !over && <p class="text-ink-muted">{t("events.serieBookFirst")}</p>}
 
           {
             bookable && !signupOpen && copyMessage && (

@@ -48,6 +48,7 @@ import CoursesData from "../../components/CoursesData.astro";
     let sent: ConsiglioRow[] = [];
     let quick = "all";
     const open = new Set<string>(); // cards she has expanded, kept open across reloads
+    const noteDrafts = new Map<string, string>(); // notes typed and not saved yet: a redraw must not lose them
     const today = localDay(new Date());
 
     const suggestionsOf = (p: Person) => suggestFor(p, courses, sent, today);
@@ -86,7 +87,8 @@ import CoursesData from "../../components/CoursesData.astro";
           ...(p.consent ? consentPart(p, sugg) : [
             el("p", { class: "muted", style: "margin-top:1rem" },
               "Non ha dato il consenso ai consigli (o l'ha revocato): niente interessi né messaggi promozionali."),
-          ])));
+          ]),
+          el("div", { style: "margin-top:1.25rem" }, eraseButton(p))));
       details.addEventListener("toggle", () => { if (details.open) open.add(p.email); else open.delete(p.email); });
 
       const chips = [...p.interests.keys()].slice(0, 6).map((t) => el("span", { class: "pill" }, t));
@@ -101,11 +103,31 @@ import CoursesData from "../../components/CoursesData.astro";
         details);
     }
 
+    /** The privacy page promises it: everything about one person, on request or when the time is up. */
+    function eraseButton(p: Person) {
+      const erase = el("button", { type: "button", class: "btn danger small" }, "Cancella tutti i suoi dati");
+      erase.onclick = () => void attempt(async () => {
+        if (!(await confirmDialog(`Cancellare tutti i dati di ${p.nome} ${p.cognome}?`, {
+          confirmLabel: "Cancella per sempre",
+          detail: "Tolgo iscrizioni (anche ai corsi in programma), interessi, nota, richieste della sala e messaggi con questa email. Non si può annullare. I pagamenti restano su SumUp.",
+        }))) return;
+        await data.deletePerson(p.email);
+        noteDrafts.delete(p.email);
+        await load();
+        say(`Dati di ${p.nome} cancellati.`);
+      });
+      return erase;
+    }
+
     function consentPart(p: Person, sugg: Suggestion[]) {
-      const note = el("textarea", { class: "input", rows: 2, "aria-label": `Nota su ${p.nome}`, maxlength: 1000 }, p.note ?? "");
+      const note = el("textarea", { class: "input", rows: 2, "aria-label": `Nota su ${p.nome}`, maxlength: 1000 }, noteDrafts.get(p.email) ?? p.note ?? "");
+      note.addEventListener("input", () => noteDrafts.set(p.email, note.value));
       const saveNote = el("button", { type: "button", class: "btn secondary small" }, "Salva nota");
       saveNote.onclick = () => void attempt(async () => {
-        await data.savePersona(p.email, { note: note.value.trim() || null });
+        const saved = note.value.trim() || null;
+        await data.savePersona(p.email, { note: saved });
+        p.note = saved;
+        noteDrafts.delete(p.email);
         say("Nota salvata.");
       });
       const stop = el("button", { type: "button", class: "btn secondary small" }, "Basta consigli");

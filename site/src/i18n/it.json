@@ -42,12 +42,13 @@
     "nextTitle": "Il prossimo laboratorio",
     "nextCta": "Scopri e prenota",
     "about": "Un laboratorio di ceramica e un concept store in centro a Rovereto. Ogni mese laboratori miei e di artigiane e artisti ospiti, per adulti e bambini; in negozio le mie ceramiche e le creazioni di artigiane del territorio. La sala si prenota anche per feste e compleanni.",
-    "aboutServices": "Servizi e sala"
+    "aboutServices": "Servizi e sala",
+    "metaTitle": "Laboratori di ceramica a Rovereto"
   },
   "events": {
     "title": "Laboratori ed eventi",
-    "lead": "Il programma dei laboratori all'aMarticeramics Lab di Rovereto, mese per mese. Info e prenotazioni in DM su Instagram.",
-    "empty": "Nessun evento in programma al momento.",
+    "lead": "Il programma dei laboratori all'aMarticeramics Lab di Rovereto, mese per mese. Ti iscrivi dalla pagina di ogni laboratorio.",
+    "empty": "Al momento non ci sono laboratori in programma. Le nuove date escono qui e su Instagram.",
     "months": "Per mese",
     "monthTitle": "Laboratori di {month}",
     "calendar": "Calendario di {month}",
@@ -87,7 +88,10 @@
     "filterAll": "Tutti",
     "tagTitle": "Laboratori: {tag}",
     "tagLead": "I prossimi laboratori all'aMarticeramics Lab di Rovereto con il tag «{tag}».",
-    "tagEmpty": "Nessun laboratorio in programma con questo tag, per ora."
+    "tagEmpty": "Nessun laboratorio in programma con questo tag, per ora.",
+    "metaTitle": "Laboratori ed eventi a Rovereto",
+    "past": "Questo laboratorio si è già svolto.",
+    "pastCta": "Guarda i prossimi laboratori"
   },
   "shop": {
     "title": "Negozio",
@@ -124,7 +128,9 @@
     "back": "Torna alla home"
   },
   "form": {
-    "error": "Non siamo riusciti a inviare il messaggio. Controlla i campi obbligatori e riprova."
+    "error": "Non siamo riusciti a inviare il messaggio. Controlla i campi obbligatori e riprova.",
+    "emailTitle": "Scrivi l'email completa, per esempio nome@gmail.com",
+    "phoneTitle": "Solo il numero, da 6 a 15 cifre, per esempio 345 123 4567"
   },
   "signup": {
     "cta": "Prenota il tuo posto",
@@ -156,7 +162,8 @@
   },
   "privacy": {
     "title": "Informativa privacy",
-    "lead": "Come usiamo i dati che ci lasci quando ti iscrivi a un laboratorio o ci scrivi dal sito."
+    "lead": "Come usiamo i dati che ci lasci quando ti iscrivi a un laboratorio o ci scrivi dal sito.",
+    "short": "Privacy"
   },
   "services": {
     "title": "Servizi",
@@ -170,7 +177,8 @@
     "customTitle": "Ceramiche personalizzate",
     "custom": "Realizzo ceramiche personalizzate, made in Italy: scrivimi la tua idea.",
     "ask": "Scrivimi su Instagram",
-    "book": "Scegli una data"
+    "book": "Scegli una data",
+    "metaTitle": "Sala per feste e ceramiche su misura a Rovereto"
   },
   "about": {
     "title": "Chi sono",
@@ -196,7 +204,9 @@
     "how": "La richiesta blocca l'orario per te. Ti ricontatto su WhatsApp o via email per confermare e definire i dettagli.",
     "none": "Al momento non ci sono date aperte per la sala. Scrivimi e troviamo un giorno insieme.",
     "error": "Non siamo riusciti a inviare la richiesta. Controlla i campi (giorno e orario scelti, email e telefono validi, privacy spuntata) e riprova.",
-    "taken": "Quell'orario è appena stato richiesto da qualcun altro. Scegline un altro, oppure scrivimi."
+    "taken": "Quell'orario è appena stato richiesto da qualcun altro. Scegline un altro, oppure scrivimi.",
+    "metaTitle": "Prenota la sala a Rovereto per feste e attività",
+    "limit": "Non posso prendere altre richieste dal sito in questo momento: se ne hai già inviate due, aspetta che ti ricontatti. Altrimenti scrivimi e troviamo un giorno insieme."
   },
   "roomThanks": {
     "title": "Richiesta inviata!",

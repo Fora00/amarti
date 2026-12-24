@@ -14,7 +14,9 @@ import EventCard from "../../components/EventCard.astro";
 import TagFilter from "../../components/TagFilter.astro";
 import { loadCourseTags, tagsIn } from "../../lib/tags.ts";
 import { monthLabel } from "../../lib/when.ts";
-import { site } from "../../site.config.ts";
+import PreviewNote from "@factory/design-system/components/PreviewNote.astro";
+import Button from "@factory/design-system/components/Button.astro";
+import { site, instagramDm } from "../../site.config.ts";
 
 const { t, href, lpath, intl } = useLocale(Astro);
 
@@ -33,7 +35,7 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={t("events.title")} description={t("events.lead")} jsonLd={jsonLd}>
+<BaseLayout title={t("events.metaTitle")} description={t("events.lead")} jsonLd={jsonLd}>
   <main id="main">
     <Section space="md">
       <Container>
@@ -45,7 +47,16 @@ const jsonLd = [
 
           <TagFilter tags={filterTags} />
 
-          {upcoming.size === 0 && <p class="text-ink-muted">{t("events.empty")}</p>}
+          {
+            upcoming.size === 0 && (
+              <PreviewNote block note="Il programma sul sito finisce il 21 dicembre: mandaci i laboratori di gennaio (giorno, orario, titolo, ospite) e, se li hai, prezzo, posti e numero minimo.">
+                <Stack gap="sm" align="start">
+                  <p class="text-lg text-pretty">{t("events.empty")}</p>
+                  <Button href={instagramDm} external variant="secondary">{t("home.writeCta")}</Button>
+                </Stack>
+              </PreviewNote>
+            )
+          }
 
           {
             [...upcoming].map(([key, events]) => (

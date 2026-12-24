@@ -17,21 +17,22 @@ const links = [
 ];
 // The same page in the other language (every public page exists in both).
 const other = lang === "it" ? "en" : "it";
-const linkClass = "text-sm font-semibold text-ink-muted no-underline hover:text-accent aria-[current=page]:text-accent";
+// 44 px high: a thumb-sized target on a phone.
+const linkClass = "inline-flex min-h-11 items-center text-sm font-semibold text-ink-muted no-underline hover:text-accent aria-[current=page]:text-accent";
 ---
 
 <header class="border-b border-line">
   <Container>
-    <nav class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3" aria-label={t("nav.main")}>
+    <nav class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2" aria-label={t("nav.main")}>
       <div class="flex items-center gap-3">
-        <a href={href("/")} class="flex items-center gap-3 text-ink no-underline">
+        <a href={href("/")} class="flex min-h-11 items-center gap-3 text-ink no-underline">
           <Logo class="h-7 w-auto" />
           <span class="sr-only">{site.name} — {t("nav.home")}</span>
         </a>
-        <ThemeToggle label={t("nav.darkTheme")} storageKey="amarti-theme" class="size-8 rounded-full border border-line bg-transparent text-ink-muted hover:text-accent hover:border-accent" />
+        <ThemeToggle label={t("nav.darkTheme")} storageKey="amarti-theme" class="size-11 rounded-full border border-line bg-transparent text-ink-muted hover:text-accent hover:border-accent" />
       </div>
 
-      <ul class="flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0">
+      <ul class="flex list-none flex-wrap items-center gap-x-5 p-0">
         {
           links.map((link) => (
             <li>

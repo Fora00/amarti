@@ -126,3 +126,10 @@ test("redirects follow the page's language; anything but 'en' is Italian", () =>
   assert.equal(signupFailPath("2026-12-14-tazza-natale-day-1", "en"), "/en/eventi/2026-12-14-tazza-natale-day-1/#errore");
   assert.equal(signupFailPath("../../x", "en"), "/en/eventi/");
 });
+
+test("a note at the limit keeps its last characters when it has line breaks (CRLF)", () => {
+  const typed = "a\n".repeat(499) + "ok"; // 1000 characters for the browser
+  const v = run({ note: typed.replace(/\n/g, "\r\n") });
+  assert.equal(v.result, "ok");
+  assert.equal(v.values.note, typed);
+});

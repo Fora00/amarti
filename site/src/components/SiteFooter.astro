@@ -24,6 +24,7 @@ const year = new Date().getFullYear();
       </ul>
       <p>
         © {year} {site.name} ·{" "}
+        <a href={href("/privacy/")} class="text-ink-muted hover:text-accent">{t("privacy.short")}</a> ·{" "}
         <!-- The owner's dashboard (the private app), published under the site at /dashboard/; login by email link. -->
         <a href={url("/dashboard/")} rel="nofollow" class="text-ink-muted hover:text-accent">Dashboard</a>
       </p>

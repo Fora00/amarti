@@ -24,8 +24,9 @@ export const address = {
   addressCountry: "IT",
 } as const;
 
-export function localBusinessLd(): JsonLdNode {
+export function localBusinessLd(locale: string): JsonLdNode {
   return commonLocalBusinessLd(site, {
+    locale,
     address,
     hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
       `aMarticeramics Lab, ${address.streetAddress}, ${address.addressLocality}`,
@@ -34,6 +35,6 @@ export function localBusinessLd(): JsonLdNode {
 }
 
 /** The base graph with the Organization swapped for the LocalBusiness above. */
-export function withLocalBusiness(nodes: JsonLdNode[]): JsonLdNode[] {
-  return withBusiness(nodes, localBusinessLd());
+export function withLocalBusiness(nodes: JsonLdNode[], locale: string): JsonLdNode[] {
+  return withBusiness(nodes, localBusinessLd(locale));
 }

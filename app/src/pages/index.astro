@@ -40,7 +40,7 @@ const months = [...new Set(courses.map((c) => c.monthKey))].map((key) => ({
       <input type="search" id="q" class="input" placeholder="Cerca un corso o un ospite" aria-label="Cerca un corso" style="width:auto;flex:1;min-width:12rem" />
       <select id="tag" class="input" aria-label="Filtra per tag" style="width:auto"><option value="">Tutti i tag</option></select>
     </div>
-    <p class="muted" id="filter-empty" style="margin:.75rem 0 0" hidden>Nessun corso corrisponde ai filtri.</p>
+    <p class="muted" id="filter-empty" style="margin:.75rem 0 0" hidden></p>
   </section>
 
   {months.map((m) => (
@@ -104,6 +104,7 @@ const months = [...new Set(courses.map((c) => c.monthKey))].map((key) => ({
     // -- filters ---------------------------------------------------------------
     // One function decides every card: past toggle + quick filter + search + tag.
     let showPast = false;
+    let relabelPast = () => {};
     let quick = "all";
     const matches = (card: HTMLElement) => {
       if (card.classList.contains("past") && !showPast) return false;
@@ -121,6 +122,9 @@ const months = [...new Set(courses.map((c) => c.monthKey))].map((key) => ({
         section.hidden = [...section.querySelectorAll<HTMLElement>(".corso")].every((c) => c.hidden);
       }
       $("#filter-empty").hidden = shown > 0;
+      $("#filter-empty").textContent = past.length === cards.length && !showPast
+        ? "Nessun corso in programma: quelli finiti sono in fondo alla pagina."
+        : "Nessun corso corrisponde ai filtri.";
     }
     for (const b of document.querySelectorAll<HTMLButtonElement>("[data-filter]")) {
       b.addEventListener("click", () => {
@@ -133,13 +137,17 @@ const months = [...new Set(courses.map((c) => c.monthKey))].map((key) => ({
     $("#tag").addEventListener("change", apply);
 
     if (past.length > 0) {
-      const label = (on: boolean) => on ? "Nascondi i corsi conclusi" : `Mostra i corsi conclusi (${past.length})`;
+      // The badge in the top bar counts these too: say where they are.
+      const fresh = () => past.filter((c) => c.dataset.new === "1").length;
+      const label = (on: boolean) => on ? "Nascondi i corsi conclusi"
+        : `Mostra i corsi conclusi (${past.length}${fresh() ? `, ${fresh()} con iscrizioni nuove` : ""})`;
       const btn = button(label(false), () => {
         showPast = !showPast;
         btn.textContent = label(showPast);
         apply();
       }, "secondary");
       render($("#past-toggle"), btn);
+      relabelPast = () => { btn.textContent = label(showPast); };
       $("#past-toggle").hidden = false;
     }
     apply();
@@ -199,6 +207,7 @@ const months = [...new Set(courses.map((c) => c.monthKey))].map((key) => ({
       render(select, el("option", { value: "" }, "Tutti i tag"),
         ...[...allTags].sort((a, b) => a.localeCompare(b, "it")).map((t) => el("option", { value: t, selected: t === chosen }, t)));
       $("#filters").hidden = false;
+      relabelPast();
       apply();
 
       $("#altre").hidden = orphans.length === 0;

@@ -1,4 +1,7 @@
 ---
+import { useLocale } from "../lib/locale.ts";
+import { EMAIL_PATTERN, PHONE_PATTERN, TEXT_PATTERN } from "../lib/patterns.ts";
+
 /** Label + control, label always visible and tied to the input by `for`. */
 interface Props {
   id: string;
@@ -22,6 +25,13 @@ const {
 } = Astro.props;
 const control =
   "w-full min-h-11 rounded-lg border border-line-strong bg-surface-raised px-3 py-2.5 text-ink";
+// What the server will refuse is refused here first, with the form still filled in.
+const { t } = useLocale(Astro);
+const check =
+  type === "email" ? { pattern: EMAIL_PATTERN, title: t("form.emailTitle") }
+  : type === "tel" ? { pattern: PHONE_PATTERN, title: t("form.phoneTitle") }
+  : type === "text" && required ? { pattern: TEXT_PATTERN, title: label }
+  : {};
 const hintId = hint ? `${id}-hint` : undefined;
 ---
 
@@ -36,7 +46,7 @@ const hintId = hint ? `${id}-hint` : undefined;
     ) : (
       <input
         id={id} name={id} type={type} required={required} autocomplete={autocomplete} maxlength={maxlength}
-        min={min} max={max} step={step} inputmode={inputmode} aria-describedby={hintId} class={control}
+        min={min} max={max} step={step} inputmode={inputmode} aria-describedby={hintId} class={control} {...check}
       />
     )
   }

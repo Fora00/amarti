@@ -74,6 +74,12 @@ jobs:
         env:
           PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
 
+      # No page scrolls sideways, phone to desktop (vendor/scripts/responsive.mjs, from the factory).
+      - name: Responsive gate (no sideways scroll)
+        run: pnpm responsive --base "${{ steps.pages.outputs.base_path }}/"
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+
       # The private app (behind the magic-link login, noindex). Its Supabase URL and
       # anon key are public by nature, so they are repository VARIABLES, not secrets:
       # Settings → Secrets and variables → Actions → Variables →

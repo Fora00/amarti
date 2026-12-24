@@ -38,6 +38,17 @@ export const PRIVACY_VERSION = /^[a-z0-9-]{1,40}$/;
 /** Shape only, and no whitespace (an address can end up in a mail header). */
 export const looksLikeEmail = (s: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(s);
 
+/** One person writes `Giulia@…` the first time and `giulia@…` the second. */
+export const sameEmail = (a: string, b: string): boolean => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/** The database's `signups_once_idx` rule (schema.sql), for the mock: same course, email and name, not cancelled. */
+export const sameSignup = (
+  a: { event_id: string; email: string; nome: string; cognome: string; status?: string },
+  b: { event_id: string; email: string; nome: string; cognome: string },
+): boolean =>
+  a.status !== "annullata" && a.event_id === b.event_id && sameEmail(a.email, b.email) &&
+  a.nome.toLowerCase() === b.nome.toLowerCase() && a.cognome.toLowerCase() === b.cognome.toLowerCase();
+
 /** Digits with optional leading +, spaces, dots, dashes, slashes, brackets; 6–15 digits. */
 export function looksLikePhone(s: string): boolean {
   if (!/^\+?[\d\s./()-]+$/.test(s)) return false;
@@ -135,7 +146,7 @@ export function roomRow(
   };
 }
 
-/** Answer pages, in the visitor's language. `#occupato` = someone took the slot first. */
+/** Answer pages, in the visitor's language. `#occupato` = someone took the slot first, `#limite` = too many requests (schema.sql). */
 export const roomOkPath = (lang?: unknown): string => `${prefix(lang)}/servizi/richiesta-inviata/`;
-export const roomFailPath = (lang?: unknown, reason: "errore" | "occupato" = "errore"): string =>
+export const roomFailPath = (lang?: unknown, reason: "errore" | "occupato" | "limite" = "errore"): string =>
   `${prefix(lang)}/servizi/prenota/#${reason}`;

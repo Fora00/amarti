@@ -14,6 +14,8 @@ export const site = defineSiteConfig({
   name: "aMarti ceramics",
   siteUrl: "https://amarti.example",
   description: "aMarticeramics Lab è un laboratorio di ceramica e concept store in Piazza Malfatti 10 a Rovereto, con laboratori creativi serali per adulti e bambini.",
+  // Same words as `home.description` in i18n/en.json (JSON-LD on the /en/ pages).
+  descriptions: { en: "aMarticeramics Lab is a ceramics studio and concept store at Piazza Malfatti 10 in Rovereto, Italy, with creative evening workshops for adults and children." },
 
   locales: {
     default: "it",

@@ -75,6 +75,13 @@ alter table signups add column if not exists privacy_version text
 -- suggest anything to them.
 alter table signups add column if not exists consenso_consigli boolean not null default false;
 
+-- The same person on the same course once: a double tap, or Back and send again,
+-- must not hold two seats. Two names with one email (a parent and a child) are two
+-- rows; a cancelled sign-up does not block a new one. If this fails, the table
+-- already holds duplicates: remove them first.
+create unique index if not exists signups_once_idx
+  on signups (event_id, lower(email), lower(nome), lower(cognome)) where status <> 'annullata';
+
 -- One row per person the owner has looked at, keyed by lower-case email (the
 -- same person signs up many times). Only what SHE adds: interests (tags) and a
 -- note; `consigli_revocati_at` = the person asked for no more suggestions
@@ -163,6 +170,32 @@ create table if not exists richieste_sala (
   created_at      timestamptz not null default now()
 );
 create index if not exists richieste_sala_idx on richieste_sala (stato, created_at desc);
+
+-- A request holds its slot, so fake ones could close the whole calendar. Two
+-- limits, checked here and not in the edge function so that many posts at the
+-- same instant cannot slip through together (the lock makes them queue):
+--   * one person (same email or same phone): 2 requests still open;
+--   * everybody together: 10 requests in 24 hours.
+-- `room-request` recognises the word `troppe_richieste`, frees the slot and
+-- sends the visitor to #limite.
+create or replace function richieste_sala_limite() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  perform pg_advisory_xact_lock(hashtext('richieste_sala_limite'));
+  if (select count(*) from richieste_sala
+      where stato in ('nuova', 'contattata') and giorno >= current_date
+        and (lower(email) = lower(new.email)
+          or right(regexp_replace(telefono, '[^0-9]', '', 'g'), 9) = right(regexp_replace(new.telefono, '[^0-9]', '', 'g'), 9))) >= 2
+    or (select count(*) from richieste_sala where created_at > now() - interval '24 hours') >= 10
+  then
+    raise exception 'troppe_richieste';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists richieste_sala_limite on richieste_sala;
+create trigger richieste_sala_limite before insert on richieste_sala
+  for each row execute function richieste_sala_limite();
 
 -- -- row-level security --------------------------------------------------------
 

@@ -89,12 +89,14 @@ import AppLayout from "../../layouts/AppLayout.astro";
         e.preventDefault();
         const item = read(form);
         if (!item) return;
+        const submit = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+        submit.disabled = true; // a double tap would add it twice
         void attempt(async () => {
           await data.addListino(item);
           form.reset();
           say(`"${item.nome}" aggiunto.`);
           await load();
-        });
+        }).finally(() => { submit.disabled = false; });
       };
       form.hidden = false;
     }
@@ -111,6 +113,7 @@ import AppLayout from "../../layouts/AppLayout.astro";
         if (!next) return;
         void attempt(async () => {
           await data.updateListino(item.id, next);
+          edit.hidden = true;
           say(`"${next.nome}" salvato.`);
           await load();
         });
@@ -123,11 +126,12 @@ import AppLayout from "../../layouts/AppLayout.astro";
       delBtn.onclick = () => void attempt(async () => {
         if (!(await confirmDialog(`Eliminare "${item.nome}" dal listino?`, { confirmLabel: "Elimina" }))) return;
         await data.deleteListino(item.id);
+        edit.hidden = true;
         say(`"${item.nome}" eliminato.`);
         await load();
       });
 
-      return el("li", { class: "card" },
+      return el("li", { class: "card", "data-id": item.id },
         el("div", { class: "row" },
           el("strong", {}, item.nome),
           el("span", { class: "pill" }, showPrice(item.prezzo_cents))),
@@ -139,8 +143,12 @@ import AppLayout from "../../layouts/AppLayout.astro";
 
     async function load() {
       const items = await data.listListino();
+      // A piece she is still editing keeps its card, with what she typed.
+      const editing = new Map([...document.querySelectorAll<HTMLElement>("#items > li[data-id]")]
+        .filter((li) => li.querySelector<HTMLFormElement>("form")?.hidden === false)
+        .map((li) => [li.dataset.id, li]));
       render($("#items"), ...(items.length
-        ? items.map(itemView)
+        ? items.map((item) => editing.get(item.id) ?? itemView(item))
         : [el("li", { class: "muted" }, "Il listino è vuoto: aggiungi il primo pezzo qui sopra.")]));
     }
 

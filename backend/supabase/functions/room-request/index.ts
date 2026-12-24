@@ -5,7 +5,7 @@
 // page with #occupato. Martina then contacts the person (dashboard → Sala).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { MAX_BODY_BYTES, validate } from "../_shared/validate.ts";
-import { roomCheck, roomFailPath, roomFields, roomOkPath, roomRow } from "../_shared/specs.ts";
+import { sameEmail, roomCheck, roomFailPath, roomFields, roomOkPath, roomRow } from "../_shared/specs.ts";
 
 const siteUrl = () => (Deno.env.get("SITE_URL") ?? "").replace(/\/$/, "");
 const redirect = (path: string) => new Response(null, { status: 303, headers: { Location: `${siteUrl()}${path}` } });
@@ -44,14 +44,24 @@ Deno.serve(async (req) => {
     return redirect(roomFailPath(lang));
   }
   const slot = claimed?.[0];
-  if (!slot) return redirect(roomFailPath(lang, "occupato"));
+  if (!slot) {
+    // Taken: by this same person (double tap, or Back and send again)? Then the
+    // request is in, and "someone else took it" would be wrong. The first of two
+    // quick posts may still be between its claim and its insert: look twice.
+    for (let look = 0; look < 2; look++) {
+      if (look > 0) await new Promise((r) => setTimeout(r, 800));
+      const { data: held } = await db.from("richieste_sala").select("email").eq("slot_id", v.slot_id).neq("stato", "annullata");
+      if (held?.some((r) => sameEmail(r.email, v.email))) return redirect(roomOkPath(lang));
+    }
+    return redirect(roomFailPath(lang, "occupato"));
+  }
 
   const { error } = await db.from("richieste_sala").insert(roomRow(v, slot, new Date()));
   if (error) {
     console.error("richieste_sala insert failed", error.message);
     // Give the slot back: the request was not stored.
     await db.from("disponibilita").update({ stato: "libero" }).eq("id", slot.id).eq("stato", "richiesto");
-    return redirect(roomFailPath(lang));
+    return redirect(roomFailPath(lang, error.message.includes("troppe_richieste") ? "limite" : "errore"));
   }
   return redirect(roomOkPath(lang));
 });

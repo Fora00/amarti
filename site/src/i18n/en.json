@@ -43,12 +43,13 @@
     "nextTitle": "Next workshop",
     "nextCta": "See and book",
     "about": "A ceramics studio and concept store in the centre of Rovereto. Every month, workshops by me and by guest makers and artists, for adults and children; in the shop, my ceramics and work by local women makers. The room can also be booked for parties and birthdays.",
-    "aboutServices": "Services and room"
+    "aboutServices": "Services and room",
+    "metaTitle": "Ceramics workshops in Rovereto"
   },
   "events": {
     "title": "Workshops and events",
     "lead": "The workshop programme at aMarticeramics Lab in Rovereto, month by month. Most workshops are held in Italian.",
-    "empty": "No events scheduled right now.",
+    "empty": "There are no workshops scheduled right now. New dates are published here and on Instagram.",
     "months": "By month",
     "monthTitle": "Workshops in {month}",
     "calendar": "Calendar for {month}",
@@ -88,7 +89,10 @@
     "filterAll": "All",
     "tagTitle": "Workshops: {tag}",
     "tagLead": "Upcoming workshops at aMarticeramics Lab in Rovereto tagged “{tag}”.",
-    "tagEmpty": "No workshops with this tag scheduled right now."
+    "tagEmpty": "No workshops with this tag scheduled right now.",
+    "metaTitle": "Workshops and events in Rovereto",
+    "past": "This workshop has already taken place.",
+    "pastCta": "See the upcoming workshops"
   },
   "shop": {
     "title": "Shop",
@@ -120,7 +124,8 @@
     "customTitle": "Custom ceramics",
     "custom": "I make custom ceramics, made in Italy: tell me your idea.",
     "ask": "Message me on Instagram",
-    "book": "Pick a date"
+    "book": "Pick a date",
+    "metaTitle": "Party room and custom ceramics in Rovereto"
   },
   "about": {
     "title": "About",
@@ -143,7 +148,9 @@
     "back": "Back to the home page"
   },
   "form": {
-    "error": "We couldn't send the message. Check the required fields and try again."
+    "error": "We couldn't send the message. Check the required fields and try again.",
+    "emailTitle": "Write the full email address, for example name@gmail.com",
+    "phoneTitle": "Just the number, 6 to 15 digits, for example +39 345 123 4567"
   },
   "signup": {
     "cta": "Book your place",
@@ -175,7 +182,8 @@
   },
   "privacy": {
     "title": "Privacy notice",
-    "lead": "How we use the data you leave when you sign up for a workshop or write to us from the website."
+    "lead": "How we use the data you leave when you sign up for a workshop or write to us from the website.",
+    "short": "Privacy"
   },
   "room": {
     "title": "Book the room",
@@ -197,7 +205,9 @@
     "how": "Your request holds the time for you. I'll get back to you on WhatsApp or by email to confirm and sort out the details.",
     "none": "There are no open dates for the room right now. Message me and we'll find a day together.",
     "error": "We couldn't send the request. Check the fields (day and time chosen, valid email and phone, privacy box ticked) and try again.",
-    "taken": "Someone has just requested that time. Pick another one, or message me."
+    "taken": "Someone has just requested that time. Pick another one, or message me.",
+    "metaTitle": "Book the room in Rovereto for parties and activities",
+    "limit": "I can't take more requests from the website right now: if you have already sent two, please wait for my reply. Otherwise write to me and we'll find a day together."
   },
   "roomThanks": {
     "title": "Request sent!",

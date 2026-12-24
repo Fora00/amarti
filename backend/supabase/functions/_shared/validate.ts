@@ -32,7 +32,9 @@ export function validate(
 
   const values: Record<string, string> = {};
   for (const [name, rule] of Object.entries(spec)) {
-    const value = String(get(name) ?? "").trim().slice(0, rule.max ?? MAX_FIELD);
+    // A browser sends a line break as CRLF but counts it as ONE character for
+    // `maxlength`: without this, a long note with line breaks loses its end.
+    const value = String(get(name) ?? "").replace(/\r\n?/g, "\n").trim().slice(0, rule.max ?? MAX_FIELD);
     if (rule.required && value === "") return { result: "invalid" };
     values[name] = value;
   }

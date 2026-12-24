@@ -53,5 +53,6 @@ test("answer pages follow the language", () => {
   assert.equal(roomOkPath("en"), "/en/servizi/richiesta-inviata/");
   assert.equal(roomOkPath(undefined), "/servizi/richiesta-inviata/");
   assert.equal(roomFailPath("en", "occupato"), "/en/servizi/prenota/#occupato");
+  assert.equal(roomFailPath("it", "limite"), "/servizi/prenota/#limite");
   assert.equal(roomFailPath(null), "/servizi/prenota/#errore");
 });

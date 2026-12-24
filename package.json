@@ -17,6 +17,7 @@
     "backend:local": "node backend/scripts/local.mjs",
     "backend:login-link": "node backend/scripts/login-link.mjs",
     "a11y": "node vendor/scripts/a11y.mjs --package amarti --dist site/dist",
+    "responsive": "node vendor/scripts/responsive.mjs --package amarti --dist site/dist",
     "sb": "node vendor/scripts/supabase.mjs --project amarti --dir backend",
     "golive": "node vendor/scripts/golive.mjs",
     "prepare": "git config core.hooksPath .githooks || true",

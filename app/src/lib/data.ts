@@ -46,6 +46,10 @@ export interface Data {
   countNewRoomRequests(): Promise<number>;
   /** Moves the request and its slot together: confermata → slot confermato, annullata → slot libero again. */
   setRoomRequestState(row: RoomRequestRow, stato: RoomRequestState): Promise<void>;
+  /** Removes one request for good; an active one gives its slot back. */
+  deleteRoomRequest(row: RoomRequestRow): Promise<void>;
+  /** Everything held about one person (privacy text: "cancellarli", art. 17): sign-ups, card, suggestions, room requests, messages. */
+  deletePerson(email: string): Promise<void>;
 }
 
 export const data: Data = supabaseData;

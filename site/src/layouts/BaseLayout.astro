@@ -71,7 +71,7 @@ import ThemeScript from "@factory/common/theme/ThemeScript.astro";
       noindex={noindex || isDemo}
     />
 
-    <JsonLd data={graph(...withLocalBusiness(baseGraph(site, locale)), ...jsonLd)} />
+    <JsonLd data={graph(...withLocalBusiness(baseGraph(site, locale), locale), ...jsonLd)} />
     <slot name="head" />
   </head>
 

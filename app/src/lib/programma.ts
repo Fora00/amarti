@@ -30,6 +30,8 @@ export interface Course {
   month: number;
   monthKey: string;
   dates: string[];
+  /** The same evenings as YYYY-MM-DD. */
+  days: string[];
   /** The last evening, as YYYY-MM-DD: the course is past from the next day. */
   lastDay: string;
   host?: string;
@@ -54,6 +56,7 @@ export async function loadCourses(): Promise<Course[]> {
         month: parts(e.data.start).m,
         monthKey: e.data.start.slice(0, 7),
         dates: [e.data.start, ...(other ? [other.data.start] : [])].map(when),
+        days: [e.data.start, ...(other ? [other.data.start] : [])].map((s) => s.slice(0, 10)),
         lastDay: last.slice(0, 10),
         host: e.data.host ? (ospiti.get(e.data.host) ?? e.data.host) : undefined,
         capacity: e.data.capacity,

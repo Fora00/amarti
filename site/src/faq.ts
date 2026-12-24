@@ -33,7 +33,7 @@ export const faqByLang = {
   {
     question: "Si può affittare la sala?",
     answer:
-      "Sì, per compleanni, workshop, eventi e team building: i dettagli sono nella pagina Servizi. Si scrive a Martina in DM su Instagram per parlarne.",
+      "Sì, per compleanni, workshop, eventi e team building: nella pagina \"Prenota la sala\" si sceglie una delle date libere e si manda la richiesta, poi Martina ricontatta per i dettagli. Se non ci sono date aperte, le si scrive in DM su Instagram.",
   },
 ],
   en: [
@@ -60,7 +60,7 @@ export const faqByLang = {
   {
     question: "Can I rent the room?",
     answer:
-      "Yes, for birthdays, workshops, events and team building: see the Services page. Send Martina a DM on Instagram to talk about it.",
+      "Yes, for birthdays, workshops, events and team building: pick one of the free dates on the \"Book the room\" page and send a request, then Martina gets back to you about the details. If no dates are open, send her a DM on Instagram.",
   },
 ],
 } as const;

@@ -40,6 +40,9 @@ export function signupItem(row: SignupRow, course: CourseInfo | undefined, reloa
     try {
       await data.setSignupStatus(row.id, select.value as SignupStatus);
       await reload();
+    } catch (e) {
+      select.value = row.status; // not saved: do not show it as if it were
+      throw e;
     } finally {
       select.disabled = false;
     }

@@ -7,6 +7,7 @@
  * and lands here, where she contacts the person and moves the request along.
  */
 import AppLayout from "../../layouts/AppLayout.astro";
+import CoursesData from "../../components/CoursesData.astro";
 ---
 
 <AppLayout title="Sala" active="sala" eyebrow="Prenotazioni">
@@ -54,12 +55,14 @@ import AppLayout from "../../layouts/AppLayout.astro";
     <h2 class="day-title">Orari aperti</h2>
     <div id="slots"></div>
   </section>
+  <CoursesData />
 
   <script>
     import { requireStaff } from "../../lib/guard";
     import { data } from "../../lib/data";
     import { $, confirmDialog, el, localDay, render, say } from "../../lib/ui";
     import { attempt, whatsappUrl } from "../../lib/views";
+    import { readCourses } from "../../lib/courses-client";
     import type { RoomRequestRow, RoomRequestState, SlotRow } from "../../lib/types";
 
     const TIPI: Record<RoomRequestRow["tipo"], string> = { compleanno: "Compleanno o festa", attivita: "Attività o evento", altro: "Altro" };
@@ -94,6 +97,15 @@ import AppLayout from "../../layouts/AppLayout.astro";
       }));
 
       const text = `Ciao ${row.nome}! Ho ricevuto la tua richiesta per la sala, ${when(row)}. Ne parliamo? Martina – aMarti ceramics`;
+      // Only what is over: an active request is cancelled first, on purpose.
+      const erase = row.stato === "annullata" || row.giorno < today()
+        ? el("button", { type: "button", class: "btn danger small" }, "Elimina") : null;
+      erase?.addEventListener("click", () => void attempt(async () => {
+        if (!(await confirmDialog(`Eliminare la richiesta di ${row.nome} ${row.cognome}?`, { confirmLabel: "Elimina", detail: "Cancello i suoi dati da questa richiesta. Non si può annullare." }))) return;
+        await data.deleteRoomRequest(row);
+        await load();
+        say("Richiesta eliminata.");
+      }));
       return el("li", { class: row.stato === "nuova" ? "card warn" : "card" },
         el("div", { class: "row" },
           el("strong", {}, `${row.nome} ${row.cognome}`),
@@ -106,7 +118,8 @@ import AppLayout from "../../layouts/AppLayout.astro";
         el("div", { class: "row", style: "justify-content:flex-start;flex-wrap:wrap;gap:.5rem;margin-top:.75rem" },
           select,
           el("a", { href: whatsappUrl(row.telefono, text), class: "btn secondary small", target: "_blank", rel: "noopener noreferrer" }, "WhatsApp"),
-          el("a", { href: mailto(row.email, "La tua richiesta per la sala", text), class: "btn secondary small" }, "Email")));
+          el("a", { href: mailto(row.email, "La tua richiesta per la sala", text), class: "btn secondary small" }, "Email"),
+          erase));
     }
 
     function slotsView(slots: SlotRow[]) {
@@ -150,10 +163,18 @@ import AppLayout from "../../layouts/AppLayout.astro";
           return { giorno: d.toISOString().slice(0, 10), inizio, fine };
         });
         void attempt(async () => {
-          const added = await data.addSlots(slots);
-          const skipped = slots.length - added;
-          say(`${added === 1 ? "1 orario aperto" : `${added} orari aperti`}${skipped ? ` (${skipped} c'erano già)` : ""}.`);
+          // Two open slots that overlap could both be booked: only the first one stays.
+          const open = await data.listSlots(today());
+          const fresh = slots.filter((n) => !open.some((s) => s.giorno === n.giorno && hhmm(s.inizio) < n.fine && n.inizio < hhmm(s.fine)));
+          const skipped = slots.length - fresh.length;
+          if (fresh.length === 0) return say("Niente di nuovo: a quell'ora c'è già un orario aperto.", true);
+          const busy = readCourses([]).filter((c) => c.days.some((d) => fresh.some((s) => s.giorno === d)));
+          if (busy.length > 0 && !(await confirmDialog("In quei giorni c'è già un laboratorio. Apro lo stesso?", {
+            confirmLabel: "Apri lo stesso", detail: busy.map((c) => `${c.title} (${c.dates})`).join("; "),
+          }))) return;
+          const added = await data.addSlots(fresh);
           await load();
+          say(`${added === 1 ? "1 orario aperto" : `${added} orari aperti`}${skipped ? ` (${skipped} ${skipped === 1 ? "saltato" : "saltati"}: a quell'ora c'è già un orario)` : ""}.`);
         });
       };
       form.hidden = false;

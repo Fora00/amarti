@@ -20,7 +20,7 @@ import { loadSlotsByDay, slotLabel } from "../../../lib/sala.ts";
  * slots she opened in the dashboard (read at build time), one radio "chip" per
  * slot grouped by day, then the visitor's details. A plain POST to the
  * `room-request` function, which claims the slot and answers 303 →
- * /servizi/richiesta-inviata/, or back here with #errore / #occupato.
+ * /servizi/richiesta-inviata/, or back here with #errore / #occupato / #limite.
  * Field names and limits must match `roomFields` in
  * backend/supabase/functions/_shared/specs.ts.
  */
@@ -41,7 +41,7 @@ const chip =
   "inline-flex min-h-11 cursor-pointer items-center rounded-pill border border-line-strong bg-surface-raised px-4 py-2 font-semibold tabular-nums text-ink hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-accent-contrast has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus";
 ---
 
-<BaseLayout title={t("room.title")} description={t("room.lead")} jsonLd={jsonLd}>
+<BaseLayout title={t("room.metaTitle")} description={t("room.lead")} jsonLd={jsonLd}>
   <main id="main">
     <Section space="md">
       <Container width="reading">
@@ -58,6 +58,9 @@ const chip =
           </p>
           <p id="occupato" role="alert" class="hidden scroll-mt-6 rounded-lg border border-accent bg-accent-muted p-4 font-semibold text-ink target:block">
             {t("room.taken")}
+          </p>
+          <p id="limite" role="alert" class="hidden scroll-mt-6 rounded-lg border border-accent bg-accent-muted p-4 font-semibold text-ink target:block">
+            {t("room.limit")} <a href={instagramDm} target="_blank" rel="noopener noreferrer">{t("services.ask")}</a>
           </p>
 
           {

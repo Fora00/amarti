@@ -16,6 +16,7 @@ export interface CourseLite {
   aliases: string[];
   title: string;
   dates: string;
+  days: string[];
   lastDay: string;
   tags: string[];
 }

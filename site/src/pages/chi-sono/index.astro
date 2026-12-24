@@ -8,6 +8,7 @@ import Button from "@factory/design-system/components/Button.astro";
 import { breadcrumbsLd } from "@factory/common";
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PreviewNote from "@factory/design-system/components/PreviewNote.astro";
 import { site, instagramDm } from "../../site.config.ts";
 
 /**
@@ -27,7 +28,7 @@ const jsonLd = [
       <Container width="reading">
         <Stack gap="md" align="start">
           <Heading level={1} class="text-heading! font-hand">{t("about.title")}</Heading>
-          <p class="text-lg text-pretty">{t("about.lead")}</p>
+          <PreviewNote block note="Testo provvisorio: mandaci due righe su di te (anche un vocale) e una tua foto."><p class="text-lg text-pretty">{t("about.lead")}</p></PreviewNote>
           <figure class="border-l-4 border-accent pl-5">
             <blockquote class="font-hand text-3xl/tight text-heading">“{t("home.quote")}”</blockquote>
           </figure>

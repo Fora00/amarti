@@ -6,7 +6,7 @@
  */
 import { loadCourses } from "../lib/programma";
 const courses = (await loadCourses()).map((c) => ({
-  id: c.id, aliases: c.aliases, title: c.title, dates: c.dates.join(" + "), lastDay: c.lastDay, tags: [] as string[],
+  id: c.id, aliases: c.aliases, title: c.title, dates: c.dates.join(" + "), days: c.days, lastDay: c.lastDay, tags: [] as string[],
 }));
 ---
 

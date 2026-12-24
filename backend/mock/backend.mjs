@@ -18,6 +18,7 @@ import { randomUUID } from "node:crypto";
 import { MAX_BODY_BYTES, validate } from "../supabase/functions/_shared/validate.ts";
 import {
   requestFields,
+  sameSignup,
   signupCheck,
   signupFailPath,
   signupFields,
@@ -75,8 +76,10 @@ export function createBackend(kit) {
     if (verdict.result === "spam") return kit.redirect(res, ok);
     if (verdict.result === "invalid") return kit.redirect(res, fail);
     const now = Date.now();
-    (state.signups ??= []).push({
-      id: randomUUID(), ...signupRow(verdict.values, new Date(now)), status: "iscritta", created_at: iso(now),
+    const row = signupRow(verdict.values, new Date(now));
+    if ((state.signups ??= []).some((s) => sameSignup(s, row))) return kit.redirect(res, ok); // like signups_once_idx
+    state.signups.push({
+      id: randomUUID(), ...row, status: "iscritta", created_at: iso(now),
     });
     save();
     console.log(`  signups ← ${verdict.values.nome} ${verdict.values.cognome} (${verdict.values.event_id})`);

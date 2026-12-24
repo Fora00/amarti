@@ -8,6 +8,7 @@ import Button from "@factory/design-system/components/Button.astro";
 import { breadcrumbsLd } from "@factory/common";
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PreviewNote from "@factory/design-system/components/PreviewNote.astro";
 import { site, instagramDm } from "../../site.config.ts";
 
 /**
@@ -25,14 +26,14 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={t("services.title")} description={t("services.lead")} jsonLd={jsonLd}>
+<BaseLayout title={t("services.metaTitle")} description={t("services.lead")} jsonLd={jsonLd}>
   <main id="main">
     <Section space="md">
       <Container width="reading">
         <Stack gap="lg">
           <Stack gap="sm">
             <Heading level={1} class="text-heading! font-hand">{t("services.title")}</Heading>
-            <p class="text-lg text-ink-muted text-pretty">{t("services.lead")}</p>
+            <PreviewNote block note="Questi testi li abbiamo scritti noi: correggili o raccontaci i servizi con parole tue. Servono anche i prezzi della sala, se li vuoi mostrare."><p class="text-lg text-ink-muted text-pretty">{t("services.lead")}</p></PreviewNote>
           </Stack>
 
           {

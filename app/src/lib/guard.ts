@@ -1,4 +1,5 @@
 import { configured, problem, supabase } from "./supabase";
+import { dbError } from "./errors";
 import { href, say } from "./ui";
 
 /**
@@ -19,7 +20,9 @@ export async function requireStaff(): Promise<void> {
     throw new Error("redirecting to login");
   }
   const { data: rows, error } = await supabase.from("staff").select("email").limit(1);
-  if (error || !rows || rows.length === 0) {
+  // A failed request is not a refusal: signing her out on a weak signal would say "no access" to the owner.
+  if (error) throw dbError(error);
+  if (!rows || rows.length === 0) {
     await supabase.auth.signOut();
     location.replace(href("/login/?negato=1"));
     throw new Error("not staff");
