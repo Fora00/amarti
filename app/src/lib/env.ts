@@ -5,7 +5,7 @@
  * only the project URL and the anon key belong in it. Each variable is read by
  * name (never `const env = import.meta.env`), because referencing the whole
  * object makes Vite bundle every PUBLIC_ variable, used or not. The service-role key is
- * refused at build time by env-guard.mjs and is never read by app code.
+ * refused at build time by @factory/common/env-guard and is never read by app code.
  *
  * There is no demo / mock mode (plan/DECISIONS.md, 2026-11-27): the app always
  * talks to Supabase. A build without the two variables still succeeds and every

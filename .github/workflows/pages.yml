@@ -84,7 +84,7 @@ jobs:
       # anon key are public by nature, so they are repository VARIABLES, not secrets:
       # Settings → Secrets and variables → Actions → Variables →
       # PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY. Unset = the app still builds
-      # and says it is not configured. env-guard.mjs refuses a service-role key.
+      # and says it is not configured. @factory/common/env-guard refuses a service-role key.
       - name: Build app
         run: pnpm --filter amarti-app build
         env:

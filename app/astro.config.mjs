@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwind from "@tailwindcss/vite";
-import { assertNoSecretsInPublicVars, readDotenvFiles } from "./env-guard.mjs";
+import { assertNoSecretsInPublicVars, readDotenvFiles } from "@factory/common/env-guard";
 
 // Checks .env files AND the real environment (CI), before anything is bundled.
 assertNoSecretsInPublicVars({ ...readDotenvFiles(process.cwd()), ...process.env });
