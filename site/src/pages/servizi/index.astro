@@ -29,33 +29,29 @@ const jsonLd = [
 <BaseLayout title={t("services.metaTitle")} description={t("services.lead")} jsonLd={jsonLd}>
   <main id="main">
     <Section space="md">
-      <Container width="reading">
+      <Container>
         <Stack gap="lg">
           <Stack gap="sm">
             <Heading level={1} class="text-heading! font-hand">{t("services.title")}</Heading>
-            <PreviewNote block note="Questi testi li abbiamo scritti noi: correggili o raccontaci i servizi con parole tue. Servono anche i prezzi della sala, se li vuoi mostrare."><p class="text-lg text-ink-muted text-pretty">{t("services.lead")}</p></PreviewNote>
+            <PreviewNote block note="Questi testi li abbiamo scritti noi: correggili o raccontaci i servizi con parole tue. Servono anche i prezzi della sala, se li vuoi mostrare."><p class="max-w-reading text-lg text-ink-muted text-pretty">{t("services.lead")}</p></PreviewNote>
           </Stack>
 
-          {
-            services.map((key) => (
-              <section id={key} aria-labelledby={`${key}-title`} class="scroll-mt-6 rounded-card border border-line p-5 sm:p-6">
-                <Stack gap="sm" align="start">
-                  <Heading level={2} size="lg" id={`${key}-title`} class="text-heading!">{t(`services.${key}Title`)}</Heading>
-                  <p class="text-pretty">{t(`services.${key}`)}</p>
-                  {key === "labs" ? (
-                    <Button href={href("/eventi/")} variant="secondary">{t("home.eventsCta")}</Button>
-                  ) : (
-                    <div class="flex flex-wrap gap-3">
-                      {(key === "party" || key === "room") && (
-                        <Button href={href("/servizi/prenota/")}>{t("services.book")}</Button>
-                      )}
-                      <Button href={instagramDm} external variant="secondary">{t("services.ask")}</Button>
-                    </div>
-                  )}
-                </Stack>
-              </section>
-            ))
-          }
+          {/* Open rows with a rule between them; Instagram once, as the last row's own action. */}
+          <div class="border-b border-line-strong">
+            {
+              services.map((key) => (
+                <section id={key} aria-labelledby={`${key}-title`} class="grid scroll-mt-6 gap-3 border-t border-line-strong py-7 md:grid-cols-[1fr_1.5fr_13.5rem] md:items-start md:gap-10 md:py-9">
+                  <Heading level={2} size="xl" id={`${key}-title`} class="text-heading! text-balance">{t(`services.${key}Title`)}</Heading>
+                  <p class="text-pretty md:text-lg">{t(`services.${key}`)}</p>
+                  <p class="mt-2 md:mt-0 md:justify-self-end">
+                    {key === "labs" && <Button href={href("/eventi/")} variant="secondary">{t("home.eventsCta")}</Button>}
+                    {(key === "party" || key === "room") && <Button href={href("/servizi/prenota/")}>{t("services.book")}</Button>}
+                    {key === "custom" && <Button href={instagramDm} external variant="secondary">{t("services.ask")}</Button>}
+                  </p>
+                </section>
+              ))
+            }
+          </div>
         </Stack>
       </Container>
     </Section>

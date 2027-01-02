@@ -92,7 +92,12 @@
     "tagEmpty": "No workshops with this tag scheduled right now.",
     "metaTitle": "Workshops and events in Rovereto",
     "past": "This workshop has already taken place.",
-    "pastCta": "See the upcoming workshops"
+    "pastCta": "See the upcoming workshops",
+    "pastMonth": {
+      "label": "Already held",
+      "title": "How {month} went",
+      "link": "See {month}"
+    }
   },
   "shop": {
     "title": "Shop",

@@ -11,6 +11,7 @@ import { isUpcoming, resolveTiming } from "@factory/common/calendar";
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EventCard from "../components/EventCard.astro";
+import PastMonth from "../components/PastMonth.astro";
 import { site, instagramDm } from "../site.config.ts";
 import { faqByLang } from "../faq.ts";
 import { dateTile, eventTitle, formatClock } from "../lib/when.ts";
@@ -73,6 +74,8 @@ const more = upcoming.slice(1, 5);
               </a>
             )
           }
+          {/* Nothing planned: last month's poster takes the place, marked as past. */}
+          {!next && <PastMonth />}
         </div>
       </Container>
     </section>

@@ -91,7 +91,12 @@
     "tagEmpty": "Nessun laboratorio in programma con questo tag, per ora.",
     "metaTitle": "Laboratori ed eventi a Rovereto",
     "past": "Questo laboratorio si è già svolto.",
-    "pastCta": "Guarda i prossimi laboratori"
+    "pastCta": "Guarda i prossimi laboratori",
+    "pastMonth": {
+      "label": "Già svolti",
+      "title": "Com'è andato {month}",
+      "link": "Guarda {month}"
+    }
   },
   "shop": {
     "title": "Negozio",
